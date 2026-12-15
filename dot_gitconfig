@@ -1,0 +1,22 @@
+[user]
+    name = Fernando Perez
+    email = fernando.perez.lara@proton.me
+    signingkey = ~/.ssh/github
+[commit]
+    gpgsign = true
+[gpg]
+    format = ssh
+[init]
+    defaultBranch = main
+[submodule]
+    recurse = true
+[pull]
+    rebase = true
+[push]
+    autoSetupRemote = true
+[fetch]
+    prune = true
+[rebase]
+    autoStash = true
+[merge]
+    conflictStyle = zdiff3

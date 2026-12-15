@@ -38,8 +38,8 @@ alias vi="nvim"
 alias vim="nvim"
 alias please="sudo"
 alias ls="eza --icons"
-alias cat="bat --plain --theme='Visual Studio Dark+'"
-alias -g -- --help='--help 2>&1 | bat --language=help --plain --theme="Visual Studio Dark+"'
+alias cat="bat --plain"
+alias -g -- --help='--help 2>&1 | bat --language=help --plain'
 
 if [[ $OSTYPE == linux* ]]; then
   alias pbcopy="wl-copy"
