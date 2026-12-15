@@ -2,6 +2,23 @@ return {
   "neovim/nvim-lspconfig",
   dependencies = {
     { "mason-org/mason.nvim", opts = {} },
+    {
+      "WhoIsSethDaniel/mason-tool-installer.nvim",
+      dependencies = { "mason-org/mason.nvim" },
+      opts = {
+        ensure_installed = {
+          "lua-language-server",
+          "ty",
+          "ruff",
+          "gopls",
+          "stylua",
+          "shfmt",
+          "prettier",
+          "taplo",
+          "golangci-lint",
+        },
+      },
+    },
   },
   config = function()
     local function python_server(name)
