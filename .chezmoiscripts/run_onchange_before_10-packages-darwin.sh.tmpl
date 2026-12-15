@@ -17,5 +17,8 @@ brew bundle --file=/dev/stdin <<BREWFILE
 {{ range .packages.darwin.brews -}}
 brew {{ . | quote }}
 {{ end -}}
+{{ range .packages.darwin.casks -}}
+cask {{ . | quote }}
+{{ end -}}
 BREWFILE
 {{ end -}}

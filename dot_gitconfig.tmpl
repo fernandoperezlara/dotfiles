@@ -1,7 +1,12 @@
 [user]
     name = Fernando Perez
-    email = fernando.perez.lara@proton.me
-    signingkey = ~/.ssh/github
+{{- if eq .machine "work" }}
+    email = {{ onepasswordRead "op://Jungheinrich/GitHub Work/email" | trim }}
+    signingkey = ~/.ssh/github_work
+{{- else }}
+    email = {{ onepasswordRead "op://Private/GitHub Personal/email" | trim }}
+    signingkey = ~/.ssh/github_personal
+{{- end }}
 [commit]
     gpgsign = true
 [gpg]

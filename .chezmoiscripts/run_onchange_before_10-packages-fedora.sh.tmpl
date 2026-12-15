@@ -7,6 +7,20 @@ set -euo pipefail
 {{ range .packages.fedora.copr -}}
 sudo dnf copr enable -y {{ . }}
 {{ end -}}
+{{ range .packages.fedora.repos -}}
+if [[ ! -f /etc/yum.repos.d/{{ .name }}.repo ]]; then
+  sudo rpm --import {{ .gpgkey | quote }}
+  sudo tee /etc/yum.repos.d/{{ .name }}.repo >/dev/null <<'REPO'
+[{{ .name }}]
+name={{ .name }}
+baseurl={{ .baseurl }}
+enabled=1
+gpgcheck=1
+repo_gpgcheck={{ if and (hasKey . "repo_gpgcheck") .repo_gpgcheck }}1{{ else }}0{{ end }}
+gpgkey={{ .gpgkey }}
+REPO
+fi
+{{ end -}}
 sudo dnf install -y {{ $dnf | join " " }}
 
 if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v zsh)" ]]; then

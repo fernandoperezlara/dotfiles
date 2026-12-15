@@ -1,0 +1,10 @@
+Include ~/.ssh/config.local
+
+Host github.com
+    AddKeysToAgent yes
+    IdentitiesOnly yes
+{{- if eq .machine "work" }}
+    IdentityFile ~/.ssh/github_work
+{{- else }}
+    IdentityFile ~/.ssh/github_personal
+{{- end }}
