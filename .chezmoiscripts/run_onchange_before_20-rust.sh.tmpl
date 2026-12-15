@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+
+if [[ ! -x "$HOME/.cargo/bin/rustup" ]]; then
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+fi
+export PATH="$HOME/.cargo/bin:$PATH"
+
+rustup toolchain install stable --component {{ .packages.rust.stable | join "," }}
+rustup toolchain install nightly --profile minimal --component {{ .packages.rust.nightly | join "," }}
+{{ if eq .chezmoi.os "linux" }}
+cargo install --locked {{ .packages.fedora.cargo | join " " }}
+{{- end }}

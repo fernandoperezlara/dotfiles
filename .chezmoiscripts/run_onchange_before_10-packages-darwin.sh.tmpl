@@ -1,0 +1,21 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+if ! xcode-select -p >/dev/null 2>&1; then
+  xcode-select --install
+  echo "Instala las Xcode Command Line Tools y vuelve a ejecutar chezmoi apply" >&2
+  exit 1
+fi
+
+if [[ ! -x /opt/homebrew/bin/brew ]]; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+brew bundle --file=/dev/stdin <<BREWFILE
+{{ range .packages.darwin.brews -}}
+brew {{ . | quote }}
+{{ end -}}
+BREWFILE
+{{ end -}}
