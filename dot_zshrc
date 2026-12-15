@@ -1,0 +1,47 @@
+typeset -U path
+
+if [[ $OSTYPE == darwin* ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+  path=(/opt/homebrew/opt/gnu-tar/libexec/gnubin $path)
+fi
+
+export PYENV_ROOT="$HOME/.pyenv"
+
+path=(
+  $HOME/.local/bin
+  $HOME/.cargo/bin
+  $HOME/go/bin
+  $PYENV_ROOT/bin
+  $path
+)
+path=($^path(N-/))
+
+export EDITOR=nvim
+export VISUAL=nvim
+
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""
+DISABLE_AUTO_TITLE="true"
+plugins=(
+  git
+  zsh-autosuggestions
+  zsh-syntax-highlighting
+)
+
+source $ZSH/oh-my-zsh.sh
+
+eval "$(pyenv init - zsh)"
+eval "$(starship init zsh)"
+eval "$(command wt config shell init zsh)"
+
+alias vi="nvim"
+alias vim="nvim"
+alias please="sudo"
+alias ls="eza --icons"
+alias cat="bat --plain --theme='Visual Studio Dark+'"
+alias -g -- --help='--help 2>&1 | bat --language=help --plain --theme="Visual Studio Dark+"'
+
+if [[ $OSTYPE == linux* ]]; then
+  alias pbcopy="wl-copy"
+  alias pbpaste="wl-paste"
+fi

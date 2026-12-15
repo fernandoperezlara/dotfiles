@@ -1,0 +1,58 @@
+packages:
+  darwin:
+    brews:
+      - neovim
+      - go
+      - node
+      - ripgrep
+      - lazygit
+      - tree-sitter-cli
+      - pyenv
+      - openssl
+      - readline
+      - xz
+      - worktrunk
+      - starship
+      - eza
+      - bat
+      - gnu-tar
+
+  fedora:
+    copr:
+      - atim/lazygit
+      - atim/starship
+    dnf:
+      - neovim
+      - golang
+      - nodejs
+      - nodejs-npm
+      - ripgrep
+      - lazygit
+      - make
+      - gcc
+      - tree-sitter-cli
+      - wl-clipboard
+      - pyenv
+      - zlib-devel
+      - bzip2-devel
+      - readline-devel
+      - sqlite-devel
+      - openssl-devel
+      - libffi-devel
+      - xz-devel
+      - zsh
+      - starship
+      - eza
+      - bat
+    cargo:
+      - worktrunk
+
+  python:
+    version: "3.15"
+
+  rust:
+    stable:
+      - rust-analyzer
+      - clippy
+    nightly:
+      - rustfmt
