@@ -1,11 +1,13 @@
 {{ if and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "fedora") -}}
+{{ $dnf := .packages.fedora.dnf -}}
+{{ if eq .machine "work" }}{{ $dnf = concat $dnf .packages.fedora.work.dnf }}{{ end -}}
 #!/bin/bash
 set -euo pipefail
 
 {{ range .packages.fedora.copr -}}
 sudo dnf copr enable -y {{ . }}
 {{ end -}}
-sudo dnf install -y {{ .packages.fedora.dnf | join " " }}
+sudo dnf install -y {{ $dnf | join " " }}
 
 if [[ "$(getent passwd "$USER" | cut -d: -f7)" != "$(command -v zsh)" ]]; then
   sudo usermod --shell "$(command -v zsh)" "$USER"

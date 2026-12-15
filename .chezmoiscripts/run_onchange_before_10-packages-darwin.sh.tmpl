@@ -4,7 +4,7 @@ set -euo pipefail
 
 if ! xcode-select -p >/dev/null 2>&1; then
   xcode-select --install
-  echo "Instala las Xcode Command Line Tools y vuelve a ejecutar chezmoi apply" >&2
+  echo "Install the Xcode Command Line Tools and run chezmoi apply again" >&2
   exit 1
 fi
 

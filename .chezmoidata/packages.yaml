@@ -2,7 +2,6 @@ packages:
   darwin:
     brews:
       - neovim
-      - go
       - node
       - ripgrep
       - lazygit
@@ -23,7 +22,6 @@ packages:
       - atim/starship
     dnf:
       - neovim
-      - golang
       - nodejs
       - nodejs-npm
       - ripgrep
@@ -46,6 +44,9 @@ packages:
       - bat
     cargo:
       - worktrunk
+    work:
+      dnf:
+        - golang
 
   python:
     version: "3.15"

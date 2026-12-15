@@ -5,19 +5,21 @@ return {
     {
       "WhoIsSethDaniel/mason-tool-installer.nvim",
       dependencies = { "mason-org/mason.nvim" },
-      opts = {
-        ensure_installed = {
+      opts = function()
+        local tools = {
           "lua-language-server",
           "ty",
           "ruff",
-          "gopls",
           "stylua",
           "shfmt",
           "prettier",
           "taplo",
-          "golangci-lint",
-        },
-      },
+        }
+        if vim.fn.executable("go") == 1 then
+          vim.list_extend(tools, { "gopls", "golangci-lint" })
+        end
+        return { ensure_installed = tools }
+      end,
     },
   },
   config = function()
