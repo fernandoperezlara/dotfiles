@@ -2,3 +2,7 @@
 
 [data]
     machine = {{ $machine | quote }}
+
+[hooks.read-source-state.pre]
+    command = "sh"
+    args = ["{{ .chezmoi.sourceDir }}/.install-password-manager.sh"]

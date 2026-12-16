@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+{{ if eq .chezmoi.os "darwin" -}}
+brew update
+brew upgrade
+{{- else if eq .chezmoi.osRelease.id "fedora" -}}
+sudo dnf upgrade -y
+{{- end }}
+
+if command -v rustup >/dev/null 2>&1; then
+  rustup update
+fi
+{{- if eq .chezmoi.os "linux" }}
+
+cargo install --locked {{ .packages.fedora.cargo | join " " }}
+{{- end }}

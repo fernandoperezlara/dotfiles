@@ -1,5 +1,5 @@
 {{ if ne .machine "work" -}}
 .ssh/github_work
 .ssh/github_work.pub
-.config/git/personal
+.config/git/config_work
 {{ end -}}

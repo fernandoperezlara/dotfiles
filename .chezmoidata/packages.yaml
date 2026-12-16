@@ -15,6 +15,7 @@ packages:
       - eza
       - bat
       - gnu-tar
+      - git-delta
     casks:
       - 1password-cli
 
@@ -49,6 +50,7 @@ packages:
       - starship
       - eza
       - bat
+      - git-delta
       - 1password
       - 1password-cli
     cargo:

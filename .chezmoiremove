@@ -1,0 +1,5 @@
+.gitignore
+.zshenv
+.config/git/personal
+.ssh/github
+.ssh/github.pub

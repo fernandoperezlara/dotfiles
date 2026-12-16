@@ -1,0 +1,5 @@
+[user]
+    email = {{ onepasswordRead "op://Jungheinrich/GitHub Work/email" | trim }}
+    signingkey = ~/.ssh/github_work
+[core]
+    sshCommand = ssh -i ~/.ssh/github_work -o IdentitiesOnly=yes

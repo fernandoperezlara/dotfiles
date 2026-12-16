@@ -1,27 +1,48 @@
 [user]
     name = Fernando Perez
 {{- if eq .machine "work" }}
-    email = {{ onepasswordRead "op://Jungheinrich/GitHub Work/email" | trim }}
-    signingkey = ~/.ssh/github_work
+[include]
+    path = ~/.config/git/config_work
+[includeIf "hasconfig:remote.*.url:git@github.com:fernandoperezlara/**"]
+    path = ~/.config/git/config_personal
+[includeIf "hasconfig:remote.*.url:https://github.com/fernandoperezlara/**"]
+    path = ~/.config/git/config_personal
 {{- else }}
-    email = {{ onepasswordRead "op://Private/GitHub Personal/email" | trim }}
-    signingkey = ~/.ssh/github_personal
+[include]
+    path = ~/.config/git/config_personal
 {{- end }}
 [commit]
     gpgsign = true
 [gpg]
     format = ssh
+[gpg "ssh"]
+    allowedSignersFile = ~/.ssh/allowed_signers
 [init]
     defaultBranch = main
+[core]
+    pager = delta
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    navigate = true
+    dark = true
+    syntax-theme = OneHalfDark
+[help]
+    autocorrect = prompt
 [submodule]
     recurse = true
 [pull]
     rebase = true
 [push]
     autoSetupRemote = true
+    followTags = true
 [fetch]
     prune = true
+[transfer]
+    fsckObjects = true
 [rebase]
     autoStash = true
+    autoSquash = true
+    updateRefs = true
 [merge]
     conflictStyle = zdiff3

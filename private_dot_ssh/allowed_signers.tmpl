@@ -1,0 +1,4 @@
+{{ onepasswordRead "op://Private/GitHub Personal/email" | trim }} namespaces="git" {{ onepasswordRead "op://Private/GitHub Personal/public_key" | trim }}
+{{- if eq .machine "work" }}
+{{ onepasswordRead "op://Jungheinrich/GitHub Work/email" | trim }} namespaces="git" {{ onepasswordRead "op://Jungheinrich/GitHub Work/public_key" | trim }}
+{{- end }}
