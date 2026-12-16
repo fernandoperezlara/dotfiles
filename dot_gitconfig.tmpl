@@ -23,6 +23,8 @@
 [core]
     pager = delta
     editor = nvim
+    untrackedCache = true
+    fsmonitor = true
 [interactive]
     diffFilter = delta --color-only
 [delta]
@@ -48,3 +50,8 @@
     updateRefs = true
 [merge]
     conflictStyle = zdiff3
+[rerere]
+    enabled = true
+    autoupdate = true
+[alias]
+    cleanup = !git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D
