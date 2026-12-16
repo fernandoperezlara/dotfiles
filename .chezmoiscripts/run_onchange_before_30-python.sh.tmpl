@@ -2,6 +2,12 @@
 set -euo pipefail
 {{ if eq .chezmoi.os "darwin" }}
 eval "$(/opt/homebrew/bin/brew shellenv)"
+{{- else }}
+if [[ ! -d "$HOME/.pyenv" ]]; then
+  git clone --depth 1 https://github.com/pyenv/pyenv.git "$HOME/.pyenv"
+fi
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
 {{- end }}
 
 pyenv install --skip-existing {{ .packages.python.version }}

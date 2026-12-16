@@ -12,6 +12,7 @@
     path = ~/.config/git/config_personal
 {{- end }}
 [commit]
+    template = /home/fernandoperez/.git-template-commit
     gpgsign = true
 [gpg]
     format = ssh
@@ -21,6 +22,7 @@
     defaultBranch = main
 [core]
     pager = delta
+    editor = nvim
 [interactive]
     diffFilter = delta --color-only
 [delta]

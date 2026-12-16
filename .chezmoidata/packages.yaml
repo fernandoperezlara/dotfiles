@@ -38,7 +38,6 @@ packages:
       - gcc
       - tree-sitter-cli
       - wl-clipboard
-      - pyenv
       - zlib-devel
       - bzip2-devel
       - readline-devel
