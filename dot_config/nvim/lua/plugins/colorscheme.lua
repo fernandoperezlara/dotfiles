@@ -4,7 +4,6 @@ return {
   priority = 1000,
   opts = {
     style = "dark",
-    transparent = true,
   },
   config = function(_, opts)
     require("vscode").setup(opts)
